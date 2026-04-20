@@ -1,0 +1,93 @@
+{
+  "version": "1.0",
+  "nodes": [
+    {
+      "id": "START",
+      "type": "start",
+      "text": "Welcome to your end-of-day reflection. Let's look at today's signals.",
+      "next": "A1_OPEN"
+    },
+    {
+      "id": "A1_OPEN",
+      "type": "question",
+      "text": "Looking back, how do you feel about today's outcomes?",
+      "options": [
+        {"text": "I drove the results through my effort", "target": "A1_D1", "signal": "axis1:internal"},
+        {"text": "External factors mostly dictated the day", "target": "A1_D1", "signal": "axis1:external"},
+        {"text": "It was a chaotic day out of my control", "target": "A1_D1", "signal": "axis1:external"}
+      ]
+    },
+    {
+      "id": "A1_D1",
+      "type": "decision",
+      "logic": "if axis1:internal >= 1 then A1_R_INTERNAL else A1_R_EXTERNAL"
+    },
+    {
+      "id": "A1_R_INTERNAL",
+      "type": "reflection",
+      "text": "You acknowledged your agency today. That's a 'Victor' mindset.",
+      "next": "BRIDGE_1"
+    },
+    {
+      "id": "A1_R_EXTERNAL",
+      "type": "reflection",
+      "text": "It’s easy to feel like a passenger. Where could you have made a choice?",
+      "next": "BRIDGE_1"
+    },
+    {
+      "id": "BRIDGE_1",
+      "type": "bridge",
+      "text": "Shifting from how you handled things to what you contributed.",
+      "next": "A2_OPEN"
+    },
+    {
+      "id": "A2_OPEN",
+      "type": "question",
+      "text": "Which statement best describes your interactions today?",
+      "options": [
+        {"text": "I went out of my way to help a teammate", "target": "A2_R_GIVE", "signal": "axis2:contribution"},
+        {"text": "I felt I deserved more help than I got", "target": "A2_R_GET", "signal": "axis2:entitlement"},
+        {"text": "I improved a workflow without being asked", "target": "A2_R_GIVE", "signal": "axis2:contribution"}
+      ]
+    },
+    {
+      "id": "A2_R_GIVE",
+      "type": "reflection",
+      "text": "Contribution builds value. You chose to give today.",
+      "next": "BRIDGE_2"
+    },
+    {
+      "id": "A2_R_GET",
+      "type": "reflection",
+      "text": "Focusing on what you are 'owed' often hides your own power to improve things.",
+      "next": "BRIDGE_2"
+    },
+    {
+      "id": "BRIDGE_2",
+      "type": "bridge",
+      "text": "Finally, let's look at who benefited from your work today.",
+      "next": "A3_OPEN"
+    },
+    {
+      "id": "A3_OPEN",
+      "type": "question",
+      "text": "When solving your biggest challenge, who were you thinking about?",
+      "options": [
+        {"text": "My own tasks and deadlines", "target": "A3_SUMMARY", "signal": "axis3:self"},
+        {"text": "The team's success", "target": "A3_SUMMARY", "signal": "axis3:altro"},
+        {"text": "The impact on our end-users", "target": "A3_SUMMARY", "signal": "axis3:altro"}
+      ]
+    },
+    {
+      "id": "A3_SUMMARY",
+      "type": "summary",
+      "text": "Reflection complete. Today you showed {axis1.dominant} agency, {axis2.dominant} orientation, and {axis3.dominant} concern.",
+      "next": "END"
+    },
+    {
+      "id": "END",
+      "type": "end",
+      "text": "Rest well. The tree grows again tomorrow."
+    }
+  ]
+}

@@ -1,2 +1,13 @@
-# DT-Reflection-Tree-Project
-A deterministic, logic-based reflection agent designed to guide employees through a structured end-of-day psychological review across three axes: Locus of Control, Contribution Orientation, and Radius of Concern. Built as part of the DeepThought Fellowship Recruitment Assignment.
+# Daily Reflection Tree Agent
+
+## Overview
+A deterministic tool for end-of-day reflection based on three psychological axes: Locus, Orientation, and Radius.
+
+## Features
+- **No LLM Runtime:** Operates fully on logic lookups.
+- **State Tracking:** Records user 'signals' to provide a final summary.
+- **Structured Data:** The tree is stored in a JSON format for transparency.
+
+## Setup
+1. Clone the repo.
+2. Run `python agent/main.py`.
